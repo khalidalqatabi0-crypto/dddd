@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap');
+
+    body{
+      background-image: url('العائدين_الى_صنعاء.jpg');
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      backdrop-filter: blur(10px);
+      background-attachment: fixed;
+      
+    }
+    /* الهيدر */
+header {
+      background: #222;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {font-size: 20px; margin: 0;}
+    nav {display: flex; gap: 15px;}
+    nav a {color: white; text-decoration: none; font-size: 16px;}
+    nav a:hover {color: #f5c542;}
+    .menu-btn {display: none; background: none; border: none; color: white; font-size: 26px; cursor: pointer;}
+    @media(max-width:768px){nav{display:none}.menu-btn{display:block}}
+
+    /* القائمة المنبثقة */
+    .mobile-menu{background:rgba(255,255,255,0.9);width:100%;max-width:500px;border-radius:25px 25px 0 0;padding:20px;box-shadow:0 -5px 20px rgba(0,0,0,0.2);transform:translateY(100%);transition:transform .4s ease;position: sticky;;}
+    .mobile-menu.show{
+      transform:translateY(0);
+    position: sticky;
+    }
+    .mobile-menu a{display:flex;align-items:center;font-size:18px;margin:12px 0;text-decoration:none;color:#222;}
+    .mobile-menu a span{margin-left:10px;}
+    .close-btn{background:none;border:none;color:#555;font-size:26px;position:absolute;right:25px;top:15px;cursor:pointer;}
+
+    /* الوجبات */
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+/* القائمة المنبثقة من الأعلى إلى الأسفل */
+.mobile-menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: flex-start; /* العرض من الأعلى */
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 0 0 25px 25px;
+  padding: 25px 20px 40px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-100%);
+  transition: transform 0.4s ease-in-out;
+  z-index: 1100;
+}
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.meal {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s;
+  position: relative;
+}
+
+.meal:hover { transform: translateY(-5px); }
+
+.meal img {
+  width: 100%;
+  border-radius: 15px;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.details-btn {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: #f5b301;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.mobile-menu a:hover {
+  color: #f5b301;
+}
+
+.mobile-menu a span {
+  margin-left: 10px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 28px;
+  position: absolute;
+  right: 25px;
+  top: 15px;
+  cursor: pointer;
+}
+/* توافق الجوال */
+@media(max-width:768px) {
+  .details-box { font-size: 13px; }
+}
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+  order: 1; /* الزر على اليسار */
+}
+
+header .imges {
+  order: 0; /* الشعار على اليمين */
+}
+
+
+@media (max-width: 768px) {
+  nav { display: none; }
+  .menu-btn { display: block; }
+}
+
+    .meal {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .meal:hover {
+      transform: translateY(-5px);
+    }
+
+    .meal img {
+      width: 100%;
+      border-radius: 15px;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .meal h3 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .price {
+      color: #f5b301;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .qty-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .qty-control button {
+      background: #f5b301;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 18px;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background: #222;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .add-btn:hover {
+      background: #f5b301;
+    }
+   .meal {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .meal:hover {
+      transform: translateY(-5px);
+    }
+
+    .meal img {
+      width: 100%;
+      border-radius: 15px;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .meal h3 {
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .price {
+      color: #f5b301;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .qty-control {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .qty-control button {
+      background: #f5b301;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 18px;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background: #f5b301;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      margin: auto;
+    }
+
+    .add-btn:hover {
+      background: #222;
+      color: #f5b301;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .add-btn::before {
+      content: "🪑";
+      font-size: 18px;
+    }
+
+    .hero {
+      margin-top: 5rem;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: linear-gradient(135deg, rgba(240,194,123,0.6), rgba(75,18,72,0.6));
+      border-radius: 20px;
+      width: 90%;
+      margin-inline: auto;
+      color: #fff;
+    }
+.confirm-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+.confirm-box {
+  background: white;
+  border-radius: 15px;
+  padding: 25px 30px;
+  text-align: center;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+  width: 280px;
+}
+.confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+.confirm-buttons button {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.confirm-ok {background: #f5b301; color: white;}
+.confirm-cancel {background: #999; color: white;}
+header .imges {
+  order: 0; /* الشعار على اليمين */
+}
+/* ------------------ صندوق التفاصيل ------------------ */
+.details-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  border-radius: 15px 15px 0 0;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.5s ease, opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(-20px);
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+  z-index: 2;
+}
+.details-box.show {
+  max-height: 250px;
+  opacity: 1;
+  transform: translateY(0);
+}
+.details-box strong {
+  font-size: 16px;
+  margin-bottom: 5px;
+  display: block;
+  color: #f5b301;
+}
+.details-box .close-details {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #f5b301;
+  border: none;
+  color: #222;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.details-btn {
+  background: #f5b301;
+  color: #222;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.details-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+  </style>
+
+  <!-- الهيدر -->
+  <header>
+
+    <nav>
+      <a href="index.html">🏠 الصفحة الرئيسية</a>
+      <a href="احجز طلبك الان.html">🍔 البرجر</a>
+      <a href="طلبات التوست.html">🍞 التوست</a>
+      <a href="طلبات الحلا.html">🍰 الحلا</a>
+      <a href="وجبات يوتيرن.html">🍖 الحم,الدجاج المدخن</a>
+      <a href="الطلبات الجانبية.html">🍟 الطلبات الجانبية</a>
+      <a href="طلبات الكومبير.html">🥔 الكومبير</a>
+ <button class="add-btn" onclick="addToTable({i})"><a href="الطاولة.html">الطاولة</a></button>
+    </nav>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <div class="imges">
+      <img src="Saved Pictures/ال يو.jpg" alt="شعار المطعم" width="90" height="80">
+    </div>
+  </div>
+</header>
+
+  <!-- القائمة المنبثقة -->
+  <div class="mobile-menu-overlay" id="menuOverlay" onclick="closeMenu(event)">
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="close-btn" onclick="closeMenu(event)">✕</button>
+      <a href="index.html"><span>🏠</span> الصفحة الرئيسية</a>
+      <a href="وجبات يوتيرن.html"><span>🍖</span> اللحم ,الدجاج المدخن</a>
+      <a href="طلبات التوست.html"><span>🍞</span> التوست</a>
+      <a href="طلبات الحلا.html"><span>🍰</span> الحلا</a>
+      <a href="احجز طلبك الان.html"><span> 🍔</span> البرجر</a>
+      <a href="الطلبات الجانبية.html"><span>🍟</span> الطلبات الجانبية</a>
+      <a href="طلبات الكومبير.html"><span>🥔</span> الكومبير</a>
+ <a class="add-btn" onclick="addToTable({i})" href="الطاولة.html"> الطاولة</a>
+    </div>
+  </div>
+<section class="hero">
+    <h1>مرحباً بكم في موقع مطاعم يوتيرن الالكتروني</h1>
+    <p>⛔ تنويه:جميع اصناف القهوة تتوفر في يوتيرن فرع حدة  </p>
+  </section>
+  <!-- قسم الوجبات -->
+  <main>
+    <h2 style="text-align:center; margin:20px;">☕ القهوة</h2>
+    <div class="menu-container" id="meals">
+      <!-- يتم إنشاء الوجبات عبر الجافاسكربت -->
+    </div>
+  </main>
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h3>هل تريد إضافة هذه الوجبة إلى الطاولة؟</h3>
+    <div class="confirm-buttons">
+      <button class="confirm-ok" onclick="confirmAction(true)">موافق</button>
+      <button class="confirm-cancel" onclick="confirmAction(false)">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+  <!-- السكربت -->
+  <script>
+    const overlay = document.getElementById('menuOverlay');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMenu() {
+      overlay.style.display = 'flex';
+      setTimeout(() => mobileMenu.classList.add('show'), 10);
+    }
+
+    function closeMenu(e) {
+      if (e.target === overlay || e.target.classList.contains('close-btn')) {
+        mobileMenu.classList.remove('show');
+        setTimeout(() => overlay.style.display = 'none', 300);
+      }
+    }
+
+    // قائمة الوجبات
+    const meals = [
+      {name:'اسبانش لاتية', price:1700, img:'بين ضغط المهام وكرف الدوام، _كوب قهوة مشترك ممكن يخفف الكثير😌__خذوا بريك وتعال أنت وز(J.jpg'},
+      {name:'V60', price:1500, img:'حياكم في يوتيرن.jpg'},
+      {name:'هوت تشوكلت', price:1000, img:'IMG-20251105-WA0009.jpg'},
+      {name:'ايس تس خوخ ', price:1500, img:'IMG-20251105-WA0010.jpg'},
+        {name:'ايس تي تفاح', price:1600, img:'حياكم في يوتيرن.jpg'},
+      {name:'ايس اسبانش', price:500, img:'IMG-20251105-WA0011.jpg'},
+      {name:'افوكادو', price:3000, img:'حياكم في يوتيرن.jpg'},
+        {name:'ميلك شيك', price:1400, img:'بين ضغط المهام وكرف الدوام، _كوب قهوة مشترك ممكن يخفف الكثير😌__خذوا بريك وتعال أنت وز(J.jpg'},
+      {name:'سبريسو ', price:1350, img:'IMG-20251105-WA0014.jpg'},
+      {name:'دبل اسبيرسو', price:4000, img:'IMG-20251105-WA0016.jpg'},
+        {name:'اضافة سيروب', price:300, img:'بين ضغط المهام وكرف الدوام، _كوب قهوة مشترك ممكن يخفف الكثير😌__خذوا بريك وتعال أنت وز(J.jpg'},
+      {name:'ماء يوتيرن', price:100, img:'Screenshot_20251102-181012_Video Player.jpg'},
+      {name:'مشروب غازي', price:300, img:'IMG-20250322-WA0001_1.jpg'}
+    ];
+
+   
+const container = document.getElementById('meals');
+
+meals.forEach((meal, i) => {
+  const card = document.createElement('div');
+  card.className = 'meal';
+  card.innerHTML = `
+      <button class="details-btn" onclick="toggleDetails(${i})">التفاصيل</button>
+    <div class="details-box" id="detailsBox${i}">
+      <button class="close-details" onclick="toggleDetails(${i})">✕</button>
+      <strong>المكونات:</strong><br>${meal.ingredients}
+    </div>
+    <img src="${meal.img}" alt="${meal.name}">
+    <h3>${meal.name}</h3>
+    <div class="price" id="price${i}">${meal.price} ر.ي</div>
+    <div class="qty-control">
+      <button onclick="changeQty(${i}, -1)">-</button>
+      <span id="qty${i}">1</span>
+      <button onclick="changeQty(${i}, 1)">+</button>
+    </div>
+    <button class="add-btn" onclick="addToCart(${i})">إضافة إلى الطاولة</button>
+  `;
+  container.appendChild(card);
+});
+// دالة التفاصيل
+function toggleDetails(i){
+  const box=document.getElementById('detailsBox'+i);
+  box.classList.toggle('show');
+}
+
+function changeQty(index, change) {
+  const qtyEl = document.getElementById('qty' + index);
+  let qty = parseInt(qtyEl.textContent) + change;
+  if (qty < 1) qty = 1;
+  qtyEl.textContent = qty;
+  const priceEl = document.getElementById('price' + index);
+  priceEl.textContent = (meals[index].price * qty) + " ر.ي";
+}
+
+function addToCart(index) {
+  const confirmAdd = confirm("هل تريد إضافة هذه الوجبة إلى الطاولة؟");
+  if (confirmAdd) {
+    const qty = parseInt(document.getElementById('qty' + index).textContent);
+    const item = {
+      name: meals[index].name,
+      price: meals[index].price,
+      quantity: qty,
+      image: meals[index].img
+    };
+
+    let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+    const existing = cart.find(i => i.name === item.name);
+    if (existing) existing.quantity += qty;
+    else cart.push(item);
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+
+    alert("✅ تمت إضافة الوجبة إلى الطاولة بنجاح!");
+  } else {
+    alert("❌ تم إلغاء العملية.");
+  }
+}
+</script>
+
+</body>
+</html>
